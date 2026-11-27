@@ -1,11 +1,5 @@
 import pytest
 
-from calculatrice import Calculatrice
-
-@pytest.fixture
-def calc():
-    return Calculatrice()
-
 def test_add_error(calc):
     assert calc.addition(5,2) == 13 # Error
 
