@@ -1,8 +1,7 @@
-name: Tests
+name: Split tests
 
 on:
   push:
-  pull_request:
 
 jobs:
   unit:
@@ -16,7 +15,6 @@ jobs:
       - run: pytest tests/unit -v
 
   integration:
-    needs: unit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
