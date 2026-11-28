@@ -12,25 +12,38 @@ class Calculatrice:
                 f"Number expected for {nom}, got {type(valeur).__name__}."
             )
 
+    @staticmethod
+    def _verifier_resultat(resultat):
+        if isinstance(resultat, complex):
+            raise ValueError("Result is not a real number.")
+        if isinstance(resultat, float) and not math.isfinite(resultat):
+            raise ValueError("Result is out of range.")
+
     def addition(self, a, b):
         self.isANumber(a, "a")
         self.isANumber(b, "b")
 
-        self.resultat = a + b
+        resultat = a + b
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def soustraction(self, a, b):
         self.isANumber(a, "a")
         self.isANumber(b, "b")
 
-        self.resultat = a - b
+        resultat = a - b
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def multiplication(self, a, b):
         self.isANumber(a, "a")
         self.isANumber(b, "b")
 
-        self.resultat = a * b
+        resultat = a * b
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def division(self, a, b):
@@ -40,14 +53,18 @@ class Calculatrice:
         if b == 0:
             raise ZeroDivisionError("Division by zero is not allowed.")
 
-        self.resultat = a / b
+        resultat = a / b
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def puissance(self, a, n):
         self.isANumber(a, "a")
         self.isANumber(n, "n")
 
-        self.resultat = a ** n
+        resultat = a ** n
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def racine_carree(self, a):
@@ -58,7 +75,9 @@ class Calculatrice:
                 "The square root of a negative number is impossible."
             )
 
-        self.resultat = math.sqrt(a)
+        resultat = math.sqrt(a)
+        self._verifier_resultat(resultat)
+        self.resultat = resultat
         return self.resultat
 
     def reinitialiser(self):

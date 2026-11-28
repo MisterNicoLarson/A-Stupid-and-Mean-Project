@@ -39,3 +39,20 @@ def test_reinitialiser(calc):
     calc.multiplication(4, 4)
     assert calc.reinitialiser() == 0
     assert calc.resultat == 0
+
+@pytest.mark.parametrize("operation", ["addition", "multiplication"])
+def test_infinite_result_raises(calc, operation):
+    with pytest.raises(ValueError):
+        getattr(calc, operation)(1e308, 1e308)
+
+
+def test_complex_result_raises(calc):
+    with pytest.raises(ValueError):
+        calc.puissance(-8, 0.5)
+
+
+def test_result_unchanged_after_out_of_range(calc):
+    calc.addition(2, 3)
+    with pytest.raises(ValueError):
+        calc.multiplication(1e308, 10)
+    assert calc.resultat == 5
